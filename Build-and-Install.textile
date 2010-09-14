@@ -1,15 +1,11 @@
 h1. Build
 
 To build meck, simply type:
-<pre><code>make
-</code></pre>
-
-For edoc creation (in the directory @doc@) type:
-<pre><code>make doc
+<pre><code>./rebar
 </code></pre>
 
 Make sure meck works on your platform (requires the @eunit@ application):
-<pre><code>make test
+<pre><code>./rebar eunit
 </code></pre>
 
 h1. Install
