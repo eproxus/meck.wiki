@@ -1,0 +1,25 @@
+h1. Build
+
+To build meck, simply type:
+<pre><code>make
+</code></pre>
+
+For edoc creation (in the directory @doc@) type:
+<pre><code>make doc
+</code></pre>
+
+Make sure meck works on your platform (requires the @eunit@ application):
+<pre><code>make test
+</code></pre>
+
+h1. Install
+
+To use meck, add the @meck/ebin@ directory to your Erlang load path:
+<pre><code>Eshell V5.7.5  (abort with ^G)
+1> code:add_patha("/path/to/meck/ebin").
+true
+</code></pre>
+
+It is also possible to add this call to your @.erlang@ file in your home directory.
+
+To properly install meck, put it in your project directory where Erlang applications are located and make sure that the load path to the @meck/ebin@ folder is set up correctly.
