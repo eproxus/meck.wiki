@@ -1,4 +1,4 @@
-# Build
+# Build and Install
 # Build
 
 To build meck, simply type:
