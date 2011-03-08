@@ -1,3 +1,0 @@
-Welcome to the meck wiki!
-
-  * [[Build and Install]] - How to compile and install meck
