@@ -3,7 +3,7 @@
 
 To build meck, simply type:
 
-    ./rebar
+    ./rebar compile
 
 Make sure meck works on your platform (requires the `eunit` application):
 
