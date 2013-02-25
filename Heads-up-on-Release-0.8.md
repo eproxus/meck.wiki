@@ -167,14 +167,14 @@ foo:bar(""),
 
 This release brings support for [Hamcrest](https://github.com/hyperthunk/hamcrest-erlang#standard-matchers) matchers.
 ```Erlang
-meck:expect(foo, bar, [{[hamcrest_matchers:less_then(5)], ok},
-                       {['_'],                            error}],
+meck:expect(foo, bar, [{[meck:is(hamcrest_matchers:less_then(5))], ok},
+                       {['_'],                                     error}],
 ?assertMatch(ok, foo:bar(4)),
 ?assertMatch(error, foo:bar(5)),
 ```
 ```Erlang
 foo:bar("abracadabra"),
-?assert(meck:called(foo, bar, [hamcrest_matchers:starts_with("abra")])),
+?assert(meck:called(foo, bar, [meck:is(hamcrest_matchers:starts_with("abra"))])),
 ```
 Note that Meck does not take dependency on Hamcrest to avoid pulling of unnecessary code when it is not needed. Therefore if you do want to use Hamcrest matchers then please add the following line to the dependency list in your **rebar.config**:
 
