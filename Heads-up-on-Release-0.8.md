@@ -180,9 +180,9 @@ Note that Meck does not take dependency on Hamcrest to avoid pulling of unnecess
 
 `{hamcrest, ".*", {git, "https://github.com/hyperthunk/hamcrest-erlang.git", {branch, "master"}}}`
 
-## <a id="capture"/>Argument Capture ([#97](https://github.com/eproxus/meck/pull/97))
+## <a id="capture"/>Argument Capture
 
-This feature brings function `capture` that allows you to retrieve from the call history the value of a particular argument of a particular function call. The first parameter of the function identifies what of all matching calls is of interest. It can be specified as a number or either of atoms `first` and `last`. The number of an argument that should be retrieved is specified by the last function argument. If a matching function call is found in the call history then `{ok, Value::term()}` is returned otherwise `not_found` is returned.
+This feature brings function `capture` that allows you to retrieve from the call history the value of a particular argument of a particular function call. The first parameter of the function identifies what of all matching calls is of interest. It can be specified as a number or either of atoms `first` and `last`. The number of an argument that should be retrieved is specified by the last function argument. If a matching function call is found in the call history then `Value::term()` is returned, otherwise it fails with `not_found` error.
 
 This example shows how you can specify different occurrences:
 ```Erlang
@@ -195,10 +195,10 @@ test:foo(1006, 2006, 3006),
 test:bar(1007, 2007, 3007),
 test:foo(1008, 2008, 3008),
 
-?assertMatch({ok, 2003}, meck:capture(first, test, foo, ['_', '_', '_'], 2)),
-?assertMatch({ok, 2008}, meck:capture(last, test, foo, ['_', '_', '_'], 2)),
-?assertMatch({ok, 2006}, meck:capture(3, test, foo, ['_', '_', '_'], 2)),
-?assertMatch(not_found, meck:capture(5, test, foo, ['_', '_', '_'], 2)),
+?assertMatch(2003, meck:capture(first, test, foo, ['_', '_', '_'], 2)),
+?assertMatch(2008, meck:capture(last, test, foo, ['_', '_', '_'], 2)),
+?assertMatch(2006, meck:capture(3, test, foo, ['_', '_', '_'], 2)),
+?assertError(not_found, meck:capture(5, test, foo, ['_', '_', '_'], 2)),
 ```
 This example shows how different arguments specifications are used. Note that argument specification is optional and can be given as `'_'`, then a function call of any arity will match.
 ```Erlang
@@ -211,12 +211,12 @@ test:foo(1006, 2006, 3006),
 test:bar(1007, 2007, 3007),
 test:foo(1008, 2008, 3008),
 
-?assertMatch({ok, 2001}, meck:capture(first, test, foo, '_', 2)),
-?assertMatch({ok, 2003}, meck:capture(first, test, foo, 3, 2)),
-?assertMatch({ok, 2005}, meck:capture(first, test, foo, ['_', '_'], 2)),
-?assertMatch({ok, 2006}, meck:capture(first, test, foo, [1006, '_', '_'], 2)),
-?assertMatch({ok, 2008}, meck:capture(first, test, foo,
-                                      ['_', '_', meck:is(hamcrest_matchers:greater_than(3006))], 2))
+?assertMatch(2001, meck:capture(first, test, foo, '_', 2)),
+?assertMatch(2003, meck:capture(first, test, foo, 3, 2)),
+?assertMatch(2005, meck:capture(first, test, foo, ['_', '_'], 2)),
+?assertMatch(2006, meck:capture(first, test, foo, [1006, '_', '_'], 2)),
+?assertMatch(2008, meck:capture(first, test, foo,
+                                ['_', '_', meck:is(hamcrest_matchers:greater_than(3006))], 2))
 ```
 ## <a id="wait"/>Wait for Call ([#99](https://github.com/eproxus/meck/pull/99))
 
