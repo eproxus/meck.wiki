@@ -10,6 +10,7 @@ This article outlines features that release 0.8 of Meck will bring to you. Most 
   * [Hamcrest Matchers](#hamcrest)
 * [Argument Capture](#capture)
 * [Wait for Call](#wait)
+* [Implicit New] (#implicit)
 
 Read them through or jump to the one that interests you the most. One way or another I encourage you to get yourself familiar with all of them by the time the release is out in the wild. 
 
@@ -231,3 +232,10 @@ meck:wait(foo, '_', '_', 1000),
 %% Waits for `foo:bar/2` to be called 3 times within 5 seconds with the first argument equal to 1. 
 meck:wait(3, foo, bar, [1, '_'], 5000),
 ```
+
+## <a id="implicit"/>Implicit New
+
+When `meck:expect/4` is called for a module that has not yet been mocked with `meck:new/2`, then `meck:new/2` is called implicitly by meck itself. Please note that:
+- the created mock is **honest**, that is an attempt to create an expectation for a module that is not available on the code path still fails with `not_mocked` error as before. If you do need to mock a non-existent module then it should be mocked explicitly with the `non_strict` option;
+- the mock is created with implicit call to `meck:new(<module name>, [passthrow])`, therefore functions for which no expectation has been created forward to the original module counterparts.
+- implicitly created mocks has to be explicitly unloaded, but you can do that with `meck:unload/0` function that unloads all heretofore mocked module. It is generally recommended to **unload all** over **unload specific** (`meck:unload/1` that unloads specific modules), for that reduces syntactic noise imposed by Meck.
