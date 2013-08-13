@@ -223,7 +223,7 @@ test:foo(1008, 2008, 3008),
 
 This feature brings a family of `wait` functions that allows you to block execution of a test until a particular mocked function is called a particular number of times by the process under test, or the specified timeout is elapsed. The number of invocation is counted starting from the most reset call of `meck:reset/1` for the mocked module, or if `meck:reset/1` has never been called for the mock, from its creation with `meck:new`.
 
-If the matching function call has occurred the specified number of times within the specified timeout period then `ok` is returned, otherwise `{error, timeout}` is returned.
+If the matching function call has occurred the specified number of times within the specified timeout period then `ok` is returned, otherwise it fails with `timeout`.
 
 ```Erlang
 %% Waits for any function of module `foo` to be called with any parameters for 1 second. 
