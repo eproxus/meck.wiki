@@ -12,7 +12,7 @@ foo() ->
 some_nif_some_func() ->
     some_nif:some_func().
 ```
-Note the `?MODULE:` above...
+Note the `?MODULE:` above.
 
 ---
 
