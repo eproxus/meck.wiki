@@ -37,3 +37,9 @@ Feature ideas
 - [ ] Add meck:get_state/0, meck:reset_state/0 ([#125](../../issues/125))
 
     Export and import of mock states to speed up testing/compilation/runtimes. Needs research!
+
+- [ ] Expect different return values at different times ([#147](../../issues/147))
+
+    Return dynamic data smarter (based on time, longer sequences, ETS-tables etc.). This can already be done via fun callbacks, perhaps just needs more documentation and examples?
+
+    
