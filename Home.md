@@ -28,7 +28,12 @@ Feature ideas
 
     It should be possible to mock a module only from the perspective of another specific module. This would allow mocking the file module for example, which is not possible due to its use from the code module (resulting in a crash when replacing the module).
 
+- [ ] Deprecate history and provide history digging functions instead ([#85](../../issues/85))
+
+    Test writers do not need entire history. They need a convenient way to find out some specific facts about the history like called and num_calls functions. By providing them entire history we kind of forcing them to write custom information retrieval and verification functions.
+
+    Perhaps a better way would be to provide a comprehensive set of history digging functions.
+
 - [ ] Add meck:get_state/0, meck:reset_state/0 ([#125](../../issues/125))
 
     Export and import of mock states to speed up testing/compilation/runtimes. Needs research!
-
